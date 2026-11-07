@@ -1,0 +1,22 @@
+# Created by Sanjeev Pandey
+# AWS configuration for the Alexa TV Control skill.
+# All setup scripts read from this file — update here to switch accounts.
+# Copy this file to aws.conf and fill in your values.
+
+# AWS account ID (12-digit)
+AWS_ACCOUNT_ID=""
+
+# AWS CLI profile (use "default" if not using named profiles)
+AWS_PROFILE="default"
+
+# Region — eu-west-1 for Alexa Smart Home skills (India endpoint)
+AWS_REGION="eu-west-1"
+
+# Resource names (change if you want different naming)
+LAMBDA_FUNCTION_NAME="alexa-tv-control"
+LAMBDA_ROLE_NAME="alexa-tv-lambda-role"
+IOT_THING_NAME="mango-bridge"
+IOT_POLICY_NAME="mango-bridge-policy"
+
+# Alexa skill ID (fill in after creating the skill in Alexa Developer Console)
+ALEXA_SKILL_ID=""

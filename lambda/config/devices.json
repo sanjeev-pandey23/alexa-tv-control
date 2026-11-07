@@ -1,0 +1,54 @@
+{
+  "devices": [
+    {
+      "id": "coocaa-living-room",
+      "name": "Living Room TV",
+      "type": "android_tv",
+      "manufacturer": "Coocaa",
+      "ip": "192.168.8.100",
+      "adb_port": 5555,
+      "mac": "AA:BB:CC:DD:EE:01",
+      "capabilities": ["power", "volume", "input", "channel", "launcher"],
+      "apps": {
+        "youtube": "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity",
+        "netflix": "com.netflix.ninja/.MainActivity",
+        "prime": "com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity",
+        "plex": "com.plexapp.android/.activity.SplashActivity"
+      },
+      "inputs": {
+        "hdmi1": 1,
+        "hdmi2": 2,
+        "hdmi3": 3,
+        "tv": 0
+      }
+    },
+    {
+      "id": "mitv-bedroom",
+      "name": "Bedroom TV",
+      "type": "android_tv",
+      "manufacturer": "Xiaomi",
+      "ip": "192.168.8.101",
+      "adb_port": 5555,
+      "mac": "AA:BB:CC:DD:EE:02",
+      "capabilities": ["power", "volume", "input", "channel", "launcher"],
+      "apps": {
+        "youtube": "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity",
+        "netflix": "com.netflix.ninja/.MainActivity",
+        "prime": "com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity"
+      },
+      "inputs": {
+        "hdmi1": 1,
+        "hdmi2": 2,
+        "hdmi3": 3,
+        "tv": 0
+      }
+    }
+  ],
+  "bridge": {
+    "type": "mango",
+    "mqtt_topic_prefix": "alexa-tv-control",
+    "mqtt_host": "",
+    "mqtt_port": 8883,
+    "mqtt_client_id": "mango-bridge"
+  }
+}
