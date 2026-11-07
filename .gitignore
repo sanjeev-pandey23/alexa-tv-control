@@ -1,0 +1,25 @@
+# Certificates and secrets
+*.pem
+*.crt
+*.key
+*.pub
+certs/
+
+# Lambda package
+lambda.zip
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
