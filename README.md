@@ -51,10 +51,12 @@ alexa-skill/
 ## Setup Order
 
 1. **AWS** (Lambda + IoT Core) → [docs/setup-aws.md](docs/setup-aws.md)
-2. **Alexa skill** → [docs/setup-alexa.md](docs/setup-alexa.md)
+2. **Alexa skill + Account Linking** → [docs/setup-alexa.md](docs/setup-alexa.md)
 3. **Mango router** → [docs/setup-mango.md](docs/setup-mango.md)
 
-Update [config/devices.json](config/devices.json) with your TV IPs before starting.
+Update [config/devices.json](config/devices.json) with your TV IPs before setting up the Mango bridge.
+
+**Important:** Account Linking via Login with Amazon is required for Smart Home skills, even for personal use. See setup-alexa.md for details.
 
 ## Supported Commands
 
@@ -66,7 +68,8 @@ Update [config/devices.json](config/devices.json) with your TV IPs before starti
 | "Alexa, mute Bedroom TV" | Mute toggle |
 | "Alexa, switch to HDMI 1 on Living Room TV" | Input switch |
 | "Alexa, channel up on Bedroom TV" | Channel up |
-| "Alexa, open YouTube on Living Room TV" | Launch app |
+
+**Note:** App launching is not yet wired — `Alexa.Launcher` is not a standard Smart Home interface. May be added later.
 
 ## AWS Cost Estimate
 

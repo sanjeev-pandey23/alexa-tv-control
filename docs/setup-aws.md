@@ -118,3 +118,30 @@ aws lambda update-function-configuration \
   --function-name "$LAMBDA_FUNCTION_NAME" \
   --environment "Variables={IOT_ENDPOINT=$IOT_ENDPOINT,MQTT_TOPIC_PREFIX=alexa-tv-control}"
 ```
+
+## 4. Verify
+
+```bash
+# Test Lambda with a discovery request
+aws lambda invoke \
+  --function-name "$LAMBDA_FUNCTION_NAME" \
+  --region "$AWS_REGION" \
+  --payload '{"directive":{"header":{"namespace":"Alexa.Discovery","name":"Discover","payloadVersion":"3","messageId":"test-123"},"payload":{"scope":{"type":"BearerToken","token":"test"}}}}' \
+  --cli-binary-format raw-in-base64-out \
+  /tmp/lambda-output.json && cat /tmp/lambda-output.json | python3 -m json.tool
+
+# Check CloudWatch logs after Alexa invocation
+aws logs describe-log-streams \
+  --log-group-name "/aws/lambda/$LAMBDA_FUNCTION_NAME" \
+  --order-by LastEventTime --descending --limit 1 \
+  --region "$AWS_REGION"
+```
+
+## IAM Permissions for CLI User
+
+The following managed policies are needed on the IAM user running these commands:
+- `IAMFullAccess`
+- `AWSLambda_FullAccess`
+- `AWSIoTFullAccess`
+
+These can be reduced to a custom policy after setup is complete.

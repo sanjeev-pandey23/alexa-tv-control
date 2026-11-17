@@ -3,7 +3,11 @@
 # Routes directives to the appropriate handler based on namespace.
 
 import json
+import logging
 import os
+
+logger = logging.getLogger()
+logger.setLevel(logging.DEBUG)
 
 from devices.registry import DeviceRegistry
 from handlers.discovery import handle_discovery
@@ -31,11 +35,14 @@ HANDLERS = {
 
 def lambda_handler(event, context):
     """Main entry point — route Alexa directives to handlers."""
+    logger.info("REQUEST: %s", json.dumps(event))
     namespace = event["directive"]["header"]["namespace"]
 
     handler = HANDLERS.get(namespace)
     if handler:
-        return handler(event, registry)
+        response = handler(event, registry)
+        logger.info("RESPONSE: %s", json.dumps(response))
+        return response
 
     # Unknown namespace — return error
     return {

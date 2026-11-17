@@ -1,0 +1,78 @@
+# Lambda Logs — Successful Device Discovery
+# Date: 2026-11-17
+# Stream: 2026/11/17/[$LATEST]35fa2ed56ebe42f9b2588541bf4f5e84
+
+INIT_START Runtime Version: python:3.12.mainlinev2.v86
+
+START RequestId: f7caaaf1-ae89-40d6-8a17-9a38d8209c19 Version: $LATEST
+
+[INFO] 2026-11-17T20:06:58.763Z f7caaaf1-ae89-40d6-8a17-9a38d8209c19
+REQUEST: {
+  "directive": {
+    "header": {
+      "namespace": "Alexa.Discovery",
+      "name": "Discover",
+      "payloadVersion": "3",
+      "messageId": "4704bac9-c089-4e03-bd29-9af50261b895"
+    },
+    "payload": {
+      "scope": {
+        "type": "BearerToken",
+        "token": "<REDACTED>"
+      }
+    }
+  }
+}
+
+[INFO] 2026-11-17T20:06:58.763Z f7caaaf1-ae89-40d6-8a17-9a38d8209c19
+RESPONSE: {
+  "event": {
+    "header": {
+      "namespace": "Alexa.Discovery",
+      "name": "Discover.Response",
+      "payloadVersion": "3",
+      "messageId": "4704bac9-c089-4e03-bd29-9af50261b895"
+    },
+    "payload": {
+      "endpoints": [
+        {
+          "endpointId": "coocaa-living-room",
+          "manufacturerName": "Coocaa",
+          "friendlyName": "Living Room TV",
+          "description": "Coocaa TV controlled via Alexa",
+          "displayCategories": ["TV"],
+          "capabilities": [
+            { "type": "AlexaInterface", "interface": "Alexa", "version": "3" },
+            { "type": "AlexaInterface", "interface": "Alexa.PowerController", "version": "3" },
+            { "type": "AlexaInterface", "interface": "Alexa.Speaker", "version": "3" },
+            { "type": "AlexaInterface", "interface": "Alexa.InputController", "version": "3" },
+            { "type": "AlexaInterface", "interface": "Alexa.ChannelController", "version": "3" }
+          ]
+        },
+        {
+          "endpointId": "mitv-bedroom",
+          "manufacturerName": "Xiaomi",
+          "friendlyName": "Bedroom TV",
+          "description": "Xiaomi TV controlled via Alexa",
+          "displayCategories": ["TV"],
+          "capabilities": [
+            { "type": "AlexaInterface", "interface": "Alexa", "version": "3" },
+            { "type": "AlexaInterface", "interface": "Alexa.PowerController", "version": "3" },
+            { "type": "AlexaInterface", "interface": "Alexa.Speaker", "version": "3" },
+            { "type": "AlexaInterface", "interface": "Alexa.InputController", "version": "3" },
+            { "type": "AlexaInterface", "interface": "Alexa.ChannelController", "version": "3" }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+END RequestId: f7caaaf1-ae89-40d6-8a17-9a38d8209c19
+
+REPORT RequestId: f7caaaf1-ae89-40d6-8a17-9a38d8209c19
+  Duration: 16.11 ms
+  Billed Duration: 394 ms
+  Memory Size: 128 MB
+  Max Memory Used: 66 MB
+  Init Duration: 377.28 ms

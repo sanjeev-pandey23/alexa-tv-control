@@ -71,16 +71,6 @@ class BaseDevice(ABC):
                     "retrievable": False,
                 },
             },
-            "launcher": {
-                "type": "AlexaInterface",
-                "interface": "Alexa.Launcher",
-                "version": "3",
-                "properties": {
-                    "supported": [{"name": "target"}],
-                    "proactivelyReported": False,
-                    "retrievable": False,
-                },
-            },
         }
 
         # Always include base Alexa interface
