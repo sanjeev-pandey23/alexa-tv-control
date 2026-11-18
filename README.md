@@ -94,20 +94,7 @@ Android's ADB auth rejects standard OpenSSL public keys. ADB uses a custom struc
 **ADB auth prompts on every connection when keys are in /tmp**
 `/tmp` is a tmpfs — it is wiped on reboot and between SSH sessions. If ADB keys live there, the TV shows an authorization prompt on every reconnect. Fix: keys are stored on the USB drive at `/mnt/usb/alexa-bridge/adb_keys/`. `bridge_daemon.py` maintains persistent ADB connections so the TV authorizes once and the connection stays open.
 
-### Alexa Developer Account
-
-**Account auto-suspended for company name policy**
-Amazon auto-suspended the Alexa developer account due to a company name in the profile that triggered a policy check. Fix: appeal via the developer console, explain personal/household use.
-
-**Account Linking is mandatory for Smart Home skills**
-Smart Home skills require OAuth account linking even for personal use — there is no bypass. Fix: set up a Login with Amazon (LWA) security profile and configure the OAuth flow in the Alexa developer console. See `docs/setup-alexa.md`.
-
-**Locale mismatch blocks Lambda invocation**
-The skill was configured for English (US) only. An Echo Dot registered in India uses English (IN). Lambda was never invoked until English (IN) was added as a supported locale in the skill configuration.
-
----
-
-
+## AWS Cost Estimate
 
 For personal/household use (~50 voice commands/day):
 
