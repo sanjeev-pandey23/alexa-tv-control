@@ -5,22 +5,32 @@ Voice-control Coocaa and MiTV Android TVs via Alexa, using a GL.iNet Mango route
 ## Architecture
 
 ```
-┌──────────┐    ┌───────────────┐    ┌──────────────┐    ┌─────────────────┐
-│ Echo Dot │───>│  Alexa Cloud  │───>│  AWS Lambda   │───>│  AWS IoT Core   │
-│ (Voice)  │    │ (Smart Home)  │    │ (Python 3.12) │    │  (MQTT Broker)  │
-└──────────┘    └───────────────┘    └──────────────┘    └────────┬────────┘
-                                                                  │ MQTT
-                                                                  │ (port 8883, TLS)
-                                                                  ▼
-┌──────────┐    ┌───────────────┐    ┌──────────────────────────────────────┐
-│ Coocaa   │<───│  ADB over TCP │<───│  GL.iNet Mango Router               │
-│ TV       │    │  (port 5555)  │    │  bridge_daemon.py (Python 3.10)     │
-└──────────┘    │               │    │  ┌─ mosquitto_sub (MQTT subscriber) │
-┌──────────┐    │               │    │  ├─ adb_client.py (pure-Python ADB) │
-│ MiTV     │<───│               │    │  └─ persistent TCP connections      │
-│          │    │               │    │  USB drive (ext4): scripts, certs,  │
-└──────────┘    └───────────────┘    │  keys, Python, packages             │
-                                     └──────────────────────────────────────┘
+                          ┌─────── AWS Cloud ────────────────────────────┐
+                          │                                              │
+┌──────────┐    ┌─────────┴───┐    ┌──────────────┐    ┌──────────────┐ │
+│ Echo Dot │───>│ Alexa Cloud │───>│  AWS Lambda   │───>│ AWS IoT Core │ │
+│ (Voice)  │    │(Smart Home) │    │ (Python 3.12) │    │(MQTT Broker) │ │
+└──────────┘    └─────────────┘    └──────────────┘    └──────┬───────┘ │
+                          │                                    │        │
+                          └────────────────────────────────────┼────────┘
+                                                               │
+                        Mango connects outbound to AWS ───────>│
+                        (<iot-endpoint>.iot.eu-west-1.amazonaws.com)
+                        MQTT over TLS, port 8883               │
+                        (no port forwarding needed)            │
+                                                               │
+                          ┌─────── Home Network ───────────────┼────────┐
+                          │                                    │        │
+┌──────────┐    ┌─────────┴───┐    ┌───────────────────────────┴──────┐ │
+│ Coocaa   │<───│ ADB over TCP│<───│  GL.iNet Mango Router           │ │
+│ TV       │    │ (port 5555) │    │  bridge_daemon.py (Python 3.10) │ │
+└──────────┘    │             │    │  ┌─ mosquitto_sub (MQTT sub)    │ │
+┌──────────┐    │             │    │  ├─ adb_client.py (Python ADB)  │ │
+│ MiTV     │<───│             │    │  └─ persistent TCP connections  │ │
+│          │    │             │    │  USB (ext4): scripts, certs,    │ │
+└──────────┘    └─────────────┘    │  keys, Python, packages        │ │
+                          │        └────────────────────────────────┘ │
+                          └──────────────────────────────────────────-┘
 ```
 
 ## Structure
