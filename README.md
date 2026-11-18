@@ -26,11 +26,13 @@ alexa-skill/
 │       ├── channel.py           # Channel up/down
 │       ├── launcher.py          # App launching
 │       └── response.py          # Shared MQTT publisher + response builder
-├── bridge/                      # Runs on Mango router
-│   ├── bridge.sh                # MQTT subscriber → command dispatcher
+├── bridge/                      # Runs on Mango router (USB at /mnt/usb/alexa-bridge/)
+│   ├── bridge_daemon.py         # Python daemon: MQTT subscriber + persistent ADB connections
+│   ├── adb_client.py            # Pure-Python ADB client (no daemon; custom RSA auth)
+│   ├── dispatch.py              # Command routing logic
 │   ├── bridge.conf              # MQTT/cert config (edit after AWS setup)
 │   ├── install.sh               # One-shot Mango setup script
-│   └── devices/android_tv.sh    # ADB command executor
+│   └── adb_keys/                # Persistent ADB auth keys (stored on USB, not /tmp)
 └── docs/
     ├── architecture.md          # System overview + data flow
     ├── setup-aws.md             # Lambda + IoT Core setup steps
@@ -43,10 +45,10 @@ alexa-skill/
 
 | What | Where | How |
 |------|-------|-----|
-| New TV type | `lambda/devices/` | Subclass `BaseDevice`, register in `registry.py:DEVICE_TYPES`, add bridge script |
+| New TV type | `lambda/devices/` | Subclass `BaseDevice`, register in `registry.py:DEVICE_TYPES`, add Python ADB handler |
 | New capability | `lambda/handlers/` | Add handler file, register in `lambda_function.py:HANDLERS` |
-| New bridge protocol | `bridge/devices/` | Add script, add case in `bridge.sh:dispatch_command` |
-| New bridge hardware | `bridge/` | Only `install.sh` changes; `bridge.sh` is portable POSIX shell |
+| New bridge protocol | `bridge/` | Add Python module, add case in `dispatch.py` |
+| New bridge hardware | `bridge/` | Only `install.sh` changes; `bridge_daemon.py` runs anywhere Python 3.10+ is available |
 
 ## Setup Order
 
@@ -71,7 +73,41 @@ Update [config/devices.json](config/devices.json) with your TV IPs before settin
 
 **Note:** App launching is not yet wired — `Alexa.Launcher` is not a standard Smart Home interface. May be added later.
 
-## AWS Cost Estimate
+## Implementation Notes
+
+These are real issues encountered during the Mango router setup, documented for future reference.
+
+### Mango Router
+
+**NTFS USB breaks opkg symlinks**
+opkg packages installed to a NTFS-formatted USB drive cannot create symlinks. This caused `mosquitto_sub` to fail (`libcjson.so.1: not found`) and pip to break silently. Fix: format the USB drive as ext4. FAT32 has the same limitation. Only ext4 (or another Linux-native filesystem) works.
+
+**Overlay filesystem fills up (16 MB flash)**
+The Mango has 16 MB of internal flash. The overlay filesystem (`/overlay/upper`) fills quickly if you copy library files there as a workaround for the NTFS issue, or if pip caches packages internally. Writes to `/etc` will start failing when this fills. Fix: clean pip cache (`pip cache purge`) and remove stale nginx/opkg state from `/overlay/upper`.
+
+**ADB daemon fails on MIPS**
+The opkg ADB package (`android.5.0.2_r1`) server daemon fails on the Mango's MIPS architecture with "ADB server didn't ACK". Newer opkg ADB packages require glibc dependencies not available on OpenWrt/musl. Fix: `adb_client.py` — a pure-Python ADB client that speaks the ADB wire protocol directly over TCP (port 5555). No daemon needed, no binary dependencies.
+
+**ADB authentication requires a custom RSA key format**
+Android's ADB auth rejects standard OpenSSL public keys. ADB uses a custom struct: `n0inv`, modulus words, `rr`, and exponent in little-endian uint32 arrays, base64-encoded. Fix: the custom key format is implemented in `adb_client.py`. Keys are generated once and stored persistently.
+
+**ADB auth prompts on every connection when keys are in /tmp**
+`/tmp` is a tmpfs — it is wiped on reboot and between SSH sessions. If ADB keys live there, the TV shows an authorization prompt on every reconnect. Fix: keys are stored on the USB drive at `/mnt/usb/alexa-bridge/adb_keys/`. `bridge_daemon.py` maintains persistent ADB connections so the TV authorizes once and the connection stays open.
+
+### Alexa Developer Account
+
+**Account auto-suspended for company name policy**
+Amazon auto-suspended the Alexa developer account due to a company name in the profile that triggered a policy check. Fix: appeal via the developer console, explain personal/household use.
+
+**Account Linking is mandatory for Smart Home skills**
+Smart Home skills require OAuth account linking even for personal use — there is no bypass. Fix: set up a Login with Amazon (LWA) security profile and configure the OAuth flow in the Alexa developer console. See `docs/setup-alexa.md`.
+
+**Locale mismatch blocks Lambda invocation**
+The skill was configured for English (US) only. An Echo Dot registered in India uses English (IN). Lambda was never invoked until English (IN) was added as a supported locale in the skill configuration.
+
+---
+
+
 
 For personal/household use (~50 voice commands/day):
 

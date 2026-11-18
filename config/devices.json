@@ -5,7 +5,7 @@
       "name": "Living Room TV",
       "type": "android_tv",
       "manufacturer": "Coocaa",
-      "ip": "192.168.8.100",
+      "ip": "192.168.1.7",
       "adb_port": 5555,
       "mac": "AA:BB:CC:DD:EE:01",
       "capabilities": ["power", "volume", "input", "channel", "launcher"],
