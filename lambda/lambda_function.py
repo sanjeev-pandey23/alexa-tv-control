@@ -16,6 +16,7 @@ from handlers.volume import handle_volume
 from handlers.input_controller import handle_input
 from handlers.channel import handle_channel
 from handlers.launcher import handle_launcher
+from handlers.playback import handle_playback
 
 # Load device config from bundled file
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "config", "devices.json")
@@ -30,6 +31,7 @@ HANDLERS = {
     "Alexa.InputController": handle_input,
     "Alexa.ChannelController": handle_channel,
     "Alexa.Launcher": handle_launcher,
+    "Alexa.PlaybackController": handle_playback,
 }
 
 

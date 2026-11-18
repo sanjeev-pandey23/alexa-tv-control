@@ -71,6 +71,16 @@ class BaseDevice(ABC):
                     "retrievable": False,
                 },
             },
+            "playback": {
+                "type": "AlexaInterface",
+                "interface": "Alexa.PlaybackController",
+                "version": "3",
+                "supportedOperations": [
+                    "Play", "Pause", "Stop",
+                    "Rewind", "FastForward",
+                    "Next", "Previous",
+                ],
+            },
         }
 
         # Always include base Alexa interface

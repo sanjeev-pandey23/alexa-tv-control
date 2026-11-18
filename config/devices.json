@@ -8,7 +8,7 @@
       "ip": "192.168.1.7",
       "adb_port": 5555,
       "mac": "AA:BB:CC:DD:EE:01",
-      "capabilities": ["power", "volume", "input", "channel", "launcher"],
+      "capabilities": ["power", "volume", "input", "channel", "playback"],
       "apps": {
         "youtube": "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity",
         "netflix": "com.netflix.ninja/.MainActivity",
@@ -30,7 +30,7 @@
       "ip": "192.168.8.101",
       "adb_port": 5555,
       "mac": "AA:BB:CC:DD:EE:02",
-      "capabilities": ["power", "volume", "input", "channel", "launcher"],
+      "capabilities": ["power", "volume", "input", "channel", "playback"],
       "apps": {
         "youtube": "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity",
         "netflix": "com.netflix.ninja/.MainActivity",

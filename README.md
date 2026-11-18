@@ -5,7 +5,22 @@ Voice-control Coocaa and MiTV Android TVs via Alexa, using a GL.iNet Mango route
 ## Architecture
 
 ```
-User Voice → Alexa → AWS Lambda → AWS IoT Core (MQTT) → Mango Router → ADB → TVs
+┌──────────┐    ┌───────────────┐    ┌──────────────┐    ┌─────────────────┐
+│ Echo Dot │───>│  Alexa Cloud  │───>│  AWS Lambda   │───>│  AWS IoT Core   │
+│ (Voice)  │    │ (Smart Home)  │    │ (Python 3.12) │    │  (MQTT Broker)  │
+└──────────┘    └───────────────┘    └──────────────┘    └────────┬────────┘
+                                                                  │ MQTT
+                                                                  │ (port 8883, TLS)
+                                                                  ▼
+┌──────────┐    ┌───────────────┐    ┌──────────────────────────────────────┐
+│ Coocaa   │<───│  ADB over TCP │<───│  GL.iNet Mango Router               │
+│ TV       │    │  (port 5555)  │    │  bridge_daemon.py (Python 3.10)     │
+└──────────┘    │               │    │  ┌─ mosquitto_sub (MQTT subscriber) │
+┌──────────┐    │               │    │  ├─ adb_client.py (pure-Python ADB) │
+│ MiTV     │<───│               │    │  └─ persistent TCP connections      │
+│          │    │               │    │  USB drive (ext4): scripts, certs,  │
+└──────────┘    └───────────────┘    │  keys, Python, packages             │
+                                     └──────────────────────────────────────┘
 ```
 
 ## Structure
@@ -64,14 +79,26 @@ Update [config/devices.json](config/devices.json) with your TV IPs before settin
 
 | Voice Command | Action |
 |---------------|--------|
+| **Power** | |
 | "Alexa, turn on Living Room TV" | Power on |
 | "Alexa, turn off Bedroom TV" | Power off |
+| **Volume** | |
 | "Alexa, volume up on Living Room TV" | Volume up |
-| "Alexa, mute Bedroom TV" | Mute toggle |
+| "Alexa, volume down on Living Room TV" | Volume down |
+| "Alexa, set volume to 50 on Living Room TV" | Set volume (approximate) |
+| "Alexa, mute Living Room TV" | Mute toggle |
+| **Playback** | |
+| "Alexa, pause Living Room TV" | Pause |
+| "Alexa, play Living Room TV" | Play / resume |
+| "Alexa, stop Living Room TV" | Stop |
+| "Alexa, rewind on Living Room TV" | Rewind |
+| "Alexa, fast forward on Living Room TV" | Fast forward |
+| "Alexa, next on Living Room TV" | Next track/episode |
+| "Alexa, previous on Living Room TV" | Previous track/episode |
+| **Input & Channel** | |
 | "Alexa, switch to HDMI 1 on Living Room TV" | Input switch |
 | "Alexa, channel up on Bedroom TV" | Channel up |
-
-**Note:** App launching is not yet wired — `Alexa.Launcher` is not a standard Smart Home interface. May be added later.
+| "Alexa, channel down on Bedroom TV" | Channel down |
 
 ## Implementation Notes
 

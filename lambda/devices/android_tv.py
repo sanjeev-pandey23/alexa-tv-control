@@ -15,6 +15,15 @@ KEYCODES = {
     "home": "KEYCODE_HOME",
     "back": "KEYCODE_BACK",
     "enter": "KEYCODE_ENTER",
+    # Media controls
+    "play": "KEYCODE_MEDIA_PLAY",
+    "pause": "KEYCODE_MEDIA_PAUSE",
+    "play_pause": "KEYCODE_MEDIA_PLAY_PAUSE",
+    "stop": "KEYCODE_MEDIA_STOP",
+    "next": "KEYCODE_MEDIA_NEXT",
+    "previous": "KEYCODE_MEDIA_PREVIOUS",
+    "rewind": "KEYCODE_MEDIA_REWIND",
+    "fast_forward": "KEYCODE_MEDIA_FAST_FORWARD",
 }
 
 
@@ -83,6 +92,11 @@ class AndroidTVDevice(BaseDevice):
         elif action == "channel_down":
             base["adb_command"] = "keyevent"
             base["adb_args"] = KEYCODES["channel_down"]
+
+        elif action in ("play", "pause", "stop", "next", "previous",
+                        "rewind", "fast_forward", "play_pause"):
+            base["adb_command"] = "keyevent"
+            base["adb_args"] = KEYCODES.get(action, KEYCODES["play_pause"])
 
         elif action == "launch_app":
             app_name = payload.get("app", "").lower()
